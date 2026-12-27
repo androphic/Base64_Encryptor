@@ -1,16 +1,55 @@
-# Base64_Encryptor
-It is difficult to overestimate the importance of the Base64 algorithm in modern systems. Each attachment in an email, a textual representation of binary data in databases, is part of communication protocols. And all this is open to any hacker, to anyone who wants to intercept your messages and gain access to your documents, media files, applications and any other forms of binary data presented in text form. The goal of this project is to develop a variant of the Base64 algorithm that would allow data to be encrypted and decrypted during the encoding and decoding process. Without compromising performance and without increasing the memory required for encoding. The initial code will be developed in C, but as we work on the project we will add implementations in other languages with cross-testing to ensure unification of the algorithm implementation for different platforms and systems. C version is the main and basic version of this project. It might contain features which are not yet implemented in other languages.
+# Encrypted Base64
 
-Main Features:
+It is difficult to overestimate the importance of Base64 encoding in modern computing systems. Email attachments, binary data stored in text-based databases, and numerous communication protocols rely on Base64 or its variants to represent binary data in textual form.
 
-1. Full support for regular Base64 encoding and all known variants if no key is specified.
-2. Loadable alphabet to support any Base64 encoding variant with constants for the STANDARD, URL, QWERTY, IMAP, HQX, CRYPT, GEDCOM, BCRYPT, XX and BASH alphabets.
-3. Shuffling encryption of any key length
-4. Ability to use int[] of any length and string of any length as an encryption key.
-5. A "gluing" technique to better dissipate ciphertext and protect integrity.
-6. Padding mode ON/OFF
-7. Allow ciphertext to be split into any line length with MIME and PEM text widths as constants.
-8. Support for streaming and calling the function once for a full buffer. For accurate streaming and processing of internal states, use buffers that are a dividable on 3*4. For most File Systems ideal would be buffers block size multyplied by 3. For example (4096 * 3).
-9. Internal states for streaming and a reset() function to reset internal states.
-10. Using automatic alphabet indexing as an encoding and decoding method. There is no alphabet specific code.
-11. Functions for estimating the size of the encoded and decoded buffer. Note that it is not obvious to predict the exact size, since there are functions to enable/disable padding and line splitting. Use buffers extended by a small number of bytes to ensure sufficiency.
+However, Base64 itself provides no encryption or confidentiality. Anyone who gains access to Base64-encoded data can decode it and recover the original binary content.
+
+The goal of this project is to develop an enhanced Base64 implementation that combines encoding and encryption in a single process, allowing data to be encrypted during encoding and decrypted during decoding.
+
+The primary design objectives are:
+
+- Provide encryption and decryption as an integral part of the encoding and decoding process.
+- Preserve the performance characteristics of conventional Base64 encoding.
+- Avoid additional memory requirements for encoding and decoding wherever possible.
+
+The initial implementation is being developed in C. Additional implementations in other programming languages will be introduced as the project evolves, with cross-platform and cross-language testing to ensure consistent algorithm behavior.
+
+The C implementation is the primary and reference implementation of the project. It may contain features that have not yet been implemented in other language versions.
+
+## Main Features
+
+1. **Base64 Compatibility:** Full support for conventional Base64 encoding and supported Base64 variants when no encryption key is specified.
+
+2. **Loadable Alphabets:** Support for custom Base64 alphabets, including predefined constants for STANDARD, URL, QWERTY, IMAP, HQX, CRYPT, GEDCOM, BCRYPT, XX, and BASH variants.
+
+3. **Shuffling Encryption:** A shuffling-based encryption mechanism supporting keys of arbitrary length.
+
+4. **Flexible Encryption Keys:** Ability to use an integer array (`int[]`) of arbitrary length or a string of arbitrary length as an encryption key.
+
+5. **Ciphertext Gluing:** A proprietary gluing technique designed to improve ciphertext dispersion and provide additional integrity protection.
+
+6. **Optional Padding:** Ability to enable or disable padding.
+
+7. **Flexible Line Splitting:** Ability to split encoded ciphertext into lines of arbitrary length, with predefined MIME and PEM line-width constants.
+
+8. **Streaming Support:** Support for both streaming operation and single-call processing of complete data buffers. For predictable streaming behavior and correct processing of internal states, buffer sizes should be divisible by 12 (3 × 4). For typical file systems, a practical choice is a buffer size equal to three times the file system block size. For example: 4096 × 3 = 12288 bytes.
+
+9. **Internal State Management:** Internal state preservation for streaming operations, together with a `reset()` function for resetting the internal processing state.
+
+10. **Automatic Alphabet Indexing:** Encoding and decoding through automatic alphabet indexing, eliminating the need for alphabet-specific implementation code.
+
+11. **Buffer Size Estimation:** Functions for estimating the required sizes of encoded and decoded buffers. Exact size estimation depends on configuration options, particularly padding and line splitting. To ensure sufficient capacity, allocate buffers with a small additional safety margin.
+
+## Implementation Philosophy
+
+The project aims to provide a unified, efficient, and extensible implementation that combines Base64 compatibility with integrated encryption functionality.
+
+The C implementation serves as the reference for all other language implementations. Cross-testing is intended to ensure that different implementations produce compatible results and can correctly decode data generated by one another.
+
+## License
+
+This project is distributed under the Apache 2.0–Based License with AI Training Prohibition (ATLP) v1.0.
+
+**Use of this project's source code, documentation, or other materials for training, fine-tuning, or developing AI models of any kind is expressly prohibited.**
+
+See the [LICENSE](LICENSE) file for the complete terms and conditions.
